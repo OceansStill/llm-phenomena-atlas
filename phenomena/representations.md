@@ -2,7 +2,7 @@
 
 定好矩阵的行、列和取样方式，再解释谱。单个输入的 token 表示、跨样本语境表示和注意力权重有不同的几何意义。
 
-[全部现象](../README.md) · [论文索引](../papers.md) · [测量附录](../diagnostics.md)
+[全部现象](../README.md) · [论文索引](../papers.md) · [测量附录](../diagnostics.md) · [现象关系](../phenomena-relations.md) · [鉴别方法](../differential-diagnosis.md)
 
 <a id="token-rank"></a>
 
@@ -12,11 +12,15 @@
 
 在纯注意力网络的理论设置中，深度增加使各 token 的表示趋同，输出趋向秩一。初始化时的表示坍缩还可能使 Q/K 参数梯度消失。
 
-**怎么测**　逐层比较 H 的奇异值谱、第一奇异值的能量占比，以及去除逐列均值后剩余能量占比。记录 padding 和 BOS 处理。
+**怎么测**　逐层报告 H 的第一奇异值能量占比、按列去均值后剩余的能量占比，以及各行范数和 token 之间的距离。注明 padding 和 BOS 处理。
+
+取三行互相正交的向量，长度依次为 100、1、1。第一方向的能量占比为 10000/10002 ≈ 99.98%，其余两行仍然正交。检查行范数有助于排除单个巨值 token 主导谱的情况。
 
 **证据范围**　Dong 等的双指数结论针对去除残差与 MLP 的纯注意力网络。Noci 等的初始化分析说明了坍缩与梯度传播的联系。
 
 [Dong 等（ICML 2021）](https://proceedings.mlr.press/v139/dong21a.html) · [Noci 等（NeurIPS 2022）](https://arxiv.org/abs/2206.03126)
+
+相关条目　[Compression Valleys](representations.md#compression-valleys) · [Attention Collapse / Lazy Layers](attention.md#attention-collapse)　·　测量　[三种谱指标](../diagnostics.md#spectrum)
 
 <a id="rank-in-width"></a>
 
@@ -32,6 +36,8 @@
 
 [Nait Saada 等（ICML 2025）](https://proceedings.mlr.press/v267/nait-saada25a.html)
 
+相关条目　[Rank Collapse / Token Uniformity](representations.md#token-rank)　·　测量　[三种谱指标](../diagnostics.md#spectrum)
+
 <a id="compression-valleys"></a>
 
 ## Compression Valleys · 中间层的表示谱熵形成谷底
@@ -40,11 +46,13 @@
 
 部分模型的中间层把大部分能量集中于少数方向，表示矩阵的谱熵先降后升，并可与 BOS 巨值及注意力汇同时出现。
 
-**怎么测**　用归一化的奇异值平方计算谱熵，画深度曲线，同时追踪 BOS 范数及其接收权重。比较保留与移除 BOS 后的谱。
+**怎么测**　按奇异值平方占比计算谱熵，沿深度对齐 BOS 范数与接收权重。先从已缓存的表示矩阵中排除 BOS 行重算谱，检查统计量受这一行的影响。另做前向干预，替换 BOS 的写入并保持其他位置与掩码不变，观察其余 token 的状态和输出。
 
-**证据范围**　论文在 410M–120B 的模型中检验这种联系。只要一个 BOS 的范数足够大，它就能在保留各行范数的表示矩阵中主导第一奇异值，显著压低谱熵。此时其余 token 仍可能彼此可区分。
+**证据范围**　Queipo-de-Llano 等在 410M–120B 的模型中检验这种联系。按原文式（1）保留行范数时，单个 BOS 的巨值就能主导第一奇异值并压低谱熵。离线删除一行后谱熵回升，仍不足以说明 BOS 改变了其他位置的信息。
 
 [Queipo-de-Llano 等（ICLR 2026）](https://arxiv.org/abs/2510.06477)
+
+相关条目　[Rank Collapse / Token Uniformity](representations.md#token-rank) · [High-Dimensional Abstraction Phase](representations.md#high-dimensional-abstraction)　·　测量　[三种谱指标](../diagnostics.md#spectrum)
 
 <a id="anisotropy"></a>
 
@@ -60,6 +68,8 @@
 
 [Ethayarajh（EMNLP-IJCNLP 2019）](https://aclanthology.org/D19-1006/)
 
+相关条目　[Rogue Dimensions](representations.md#rogue-dimensions)　·　测量　[表示几何](../diagnostics.md#geometry)
+
 <a id="rogue-dimensions"></a>
 
 ## Rogue Dimensions · 少数坐标主导相似度度量
@@ -73,6 +83,8 @@
 **证据范围**　Timkey 与 van Schijndel 观察到，往往仅 1–3 个维度就能主导相似度。图 1 中，GPT-2 的 3 维和 XLNet 的 1 维主导余弦相似度，而这些维度对所测语言建模输出分布的影响很小。
 
 [Timkey 与 van Schijndel（EMNLP 2021）](https://arxiv.org/abs/2109.04404)
+
+相关条目　[Outlier Features / Channels](activations.md#outlier-channels)　·　测量　[表示几何](../diagnostics.md#geometry)
 
 <a id="oversquashing"></a>
 
@@ -88,6 +100,8 @@
 
 [Barbero 等（NeurIPS 2024）](https://arxiv.org/abs/2406.04267)
 
+相关条目　[Attention Dispersion](attention.md#dispersion)　·　测量　[输入扰动](../diagnostics.md#input-sensitivity)
+
 <a id="subspace-collapse"></a>
 
 ## Subspace Collapse in Next-Token Prediction · 后继词集合相同的语境在子空间内趋同
@@ -102,6 +116,8 @@
 
 [Zhao 等（2024）](https://arxiv.org/abs/2408.15417)
 
+相关条目　[Rank Collapse / Token Uniformity](representations.md#token-rank)　·　测量　[表示几何](../diagnostics.md#geometry)
+
 <a id="attention-output-collapse"></a>
 
 ## Dimensional Collapse in Attention Outputs · 多头注意力写入残差流的向量有效维度偏低
@@ -110,13 +126,13 @@
 
 从许多 token 收集同层注意力块的写入，奇异值集中在部分方向。不同头的输出子空间有重叠，合并后的写入主要沿其中一部分方向变化。
 
-**怎么测**　对各 token 的写入堆叠成矩阵并按列中心化。以奇异值占总和的比例 p 计算有效秩 exp(−Σ p log p)，再除以隐藏宽度 d。在相同 token 上对照 MLP 写入与残差流。
+**怎么测**　将同层写入堆成样本 × 隐藏维矩阵，按列中心化。按 Wang 等定义 4.1，用奇异值本身占总和的比例 p 计算有效秩 exp(−Σ p log p)，再除以隐藏宽度 d。报告样本数，在相同 token 上对照 MLP 写入与残差流。
 
-**证据范围**　Wang 等在多种模型和数据集上测得注意力写入的有效秩约为隐藏宽度的 60%，并考察了对稀疏自编码器的影响。该百分比指有效秩与宽度之比。
+**证据范围**　Wang 等图 2 中，注意力写入的有效秩约为隐藏宽度的 60%。这个比例不代表可删除的头数，也不能直接用奇异值平方占比复算。中心化后若样本数为 n，矩阵秩至多为 min(n−1, d)。
 
 [Wang 等（ICML 2026）](https://proceedings.mlr.press/v306/wang26bh.html)
 
-相关条目　[token 表示的秩坍缩](representations.md#token-rank) · [单头注意力矩阵的坍缩](attention.md#attention-collapse)
+相关条目　[token 表示的秩坍缩](representations.md#token-rank) · [单头注意力矩阵的坍缩](attention.md#attention-collapse)　·　测量　[三种谱指标](../diagnostics.md#spectrum)
 
 <a id="token-embedding-degeneration"></a>
 
@@ -132,7 +148,7 @@
 
 [Yu 等（ACL 2022）](https://aclanthology.org/2022.acl-long.3/)
 
-相关条目　[上下文化表示的各向异性](representations.md#anisotropy)
+相关条目　[上下文化表示的各向异性](representations.md#anisotropy)　·　测量　[表示几何](../diagnostics.md#geometry) · [词表几何与分词](../diagnostics.md#output)
 
 <a id="high-dimensional-abstraction"></a>
 
@@ -148,4 +164,4 @@
 
 [Cheng 等（ICLR 2025）](https://proceedings.iclr.cc/paper_files/paper/2025/hash/57568e093cbe0a222de0334b36e83cf5-Abstract-Conference.html)
 
-相关条目　[序列内 token 表示的谱熵低谷](representations.md#compression-valleys) · [序列内 token 表示的秩坍缩](representations.md#token-rank)
+相关条目　[序列内 token 表示的谱熵低谷](representations.md#compression-valleys) · [序列内 token 表示的秩坍缩](representations.md#token-rank)　·　测量　[表示几何](../diagnostics.md#geometry)

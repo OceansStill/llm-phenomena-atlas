@@ -2,7 +2,7 @@
 
 层号、训练步与 token 位置是三条不同的轴。梯度在某个位置集中、沿深度失衡和在某一训练步突增，分别对应不同条目。
 
-[全部现象](../README.md) · [论文索引](../papers.md) · [测量附录](../diagnostics.md)
+[全部现象](../README.md) · [论文索引](../papers.md) · [测量附录](../diagnostics.md) · [现象关系](../phenomena-relations.md) · [鉴别方法](../differential-diagnosis.md)
 
 <a id="deep-ineffectiveness"></a>
 
@@ -18,6 +18,8 @@
 
 [Gromov 等（ICLR 2025）](https://arxiv.org/abs/2403.17887)
 
+相关条目　[Curse of Depth](depth-training.md#curse-of-depth) · [Token Rank Saturation](routing-output.md#token-rank-saturation)　·　测量　[逐层读出](../diagnostics.md#lens) · [激活替换与消融](../diagnostics.md#patching)
+
 <a id="curse-of-depth"></a>
 
 ## Curse of Depth · 深层残差更新相对输入变弱
@@ -32,6 +34,8 @@
 
 [Wenfang Sun 等（NeurIPS 2025）](https://arxiv.org/abs/2502.05795)
 
+相关条目　[Deep-Layer Ineffectiveness / Layer Redundancy](depth-training.md#deep-ineffectiveness)　·　测量　[训练监测](../diagnostics.md#training) · [逐层读出](../diagnostics.md#lens)
+
 <a id="depth-routing-collapse"></a>
 
 ## Routing Collapse across Depth · 累积状态来源的跨层路由趋平
@@ -40,11 +44,15 @@
 
 当每个候选都是从开头累加至某层的完整状态时，相邻候选共享大量内容。Delta Attention Residuals 的基线中，深层路由权重区分度降低。
 
-**怎么测**　按层报告候选数、最大权重、相对均匀基线的熵和候选间相似度。分开比较累积状态、子层写入及块内写入和。
+**怎么测**　每层记录可选来源数 K、最大权重与 1/K、归一化熵（K > 1 时除以 log K）及来源间相似度。分别标明累积状态、子层写入或块内写入和。再固定其他权重移除一个来源，对照删去来源后重新分配权重的影响。
 
-**证据范围**　约 0.2 是该文 28 层、Qwen3-0.6B 架构累积状态基线的深层最大权重指标。Kimi 原版 Full 读取子层输出，Block 读取块内输出和（原文式 3、5）。
+若只有 5 个来源，最大权重为 0.2 意味着完全均匀。若有 20 个来源，相同的最大权重已是均匀值的 4 倍。仅比较两层的最大值会遗漏这一差别。
+
+**证据范围**　Luo 等图 1(a) 的约 0.2 来自 28 层 Qwen3-0.6B 架构的累积状态基线。Kimi 原版 Full 读取子层输出，Block 读取块内输出和（原文式 3、5）。两种来源定义需要分开复测。
 
 [Luo 等（arXiv 2026）](https://arxiv.org/abs/2605.18855) · [Kimi Team（2026 技术报告）](https://arxiv.org/abs/2603.15031)
+
+相关条目　[Curse of Depth](depth-training.md#curse-of-depth) · [Expert Load Imbalance](routing-output.md#expert-load-imbalance)　·　测量　[跨层来源消融](../diagnostics.md#source-reads)
 
 <a id="residual-erasure"></a>
 
@@ -60,6 +68,8 @@
 
 [Janiak 等（BlackboxNLP 2024）](https://aclanthology.org/2024.blackboxnlp-1.15/)
 
+相关条目　[Hydra Effect / Self-Repair](depth-training.md#hydra-effect)　·　测量　[激活替换与消融](../diagnostics.md#patching)
+
 <a id="hydra-effect"></a>
 
 ## Hydra Effect / Self-Repair · 消融后其他组件补偿
@@ -73,6 +83,8 @@
 **证据范围**　多篇语言模型研究考察了不同形式和限度的补偿。应区分干预后发生的补偿和正常前向中的擦除。
 
 [McGrath 等（arXiv 2023）](https://arxiv.org/abs/2307.15771) · [Rushing 与 Nanda（ICML 2024）](https://proceedings.mlr.press/v235/rushing24a.html)
+
+相关条目　[Residual Stream Erasure](depth-training.md#residual-erasure)　·　测量　[激活替换与消融](../diagnostics.md#patching)
 
 <a id="premature-attention"></a>
 
@@ -88,6 +100,8 @@
 
 [Zhu 等（arXiv 2026）](https://arxiv.org/abs/2605.10504)
 
+相关条目　[Attention Entropy Collapse](attention.md#attention-entropy) · [Induction Heads](attention.md#induction-heads)　·　测量　[训练监测](../diagnostics.md#training)
+
 <a id="gradient-mismatch"></a>
 
 ## Pre-LN Gradient Magnitude Mismatch · 浅深层参数梯度失配
@@ -101,6 +115,8 @@
 **证据范围**　NormFormer 的预训练实验比较了不同层的梯度尺度及增加归一化后的变化。
 
 [Shleifer 等（arXiv 2021）](https://arxiv.org/abs/2110.09456)
+
+相关条目　[Gradient Spikes](depth-training.md#gradient-spikes)　·　测量　[训练监测](../diagnostics.md#training)
 
 <a id="logit-growth"></a>
 
@@ -116,6 +132,8 @@
 
 [Wortsman 等（ICLR 2024）](https://arxiv.org/abs/2309.14322) · [Zhai 等（ICML 2023）](https://proceedings.mlr.press/v202/zhai23a.html)
 
+相关条目　[Attention Entropy Collapse](attention.md#attention-entropy)　·　测量　[训练监测](../diagnostics.md#training)
+
 <a id="gradient-spikes"></a>
 
 ## Gradient Spikes · 单步或少数坐标梯度突增
@@ -129,6 +147,8 @@
 **证据范围**　SPAM 对多个 LLM 训练设置进行了实证分析。梯度突增与 loss spike 可分别标记，再检查时间关系。
 
 [Huang 等（ICLR 2025）](https://proceedings.iclr.cc/paper_files/paper/2025/hash/7a70ad3d9c704fb9b81b5c69eda722dc-Abstract-Conference.html) · [Wortsman 等（ICLR 2024）](https://arxiv.org/abs/2309.14322)
+
+相关条目　[Gradient Sinks](depth-training.md#gradient-sinks)　·　测量　[训练监测](../diagnostics.md#training)
 
 <a id="gradient-sinks"></a>
 
@@ -144,6 +164,8 @@
 
 [Chen 等（arXiv 2026）](https://arxiv.org/abs/2603.17771)
 
+相关条目　[Attention Sinks](attention.md#attention-sinks) · [Gradient Spikes](depth-training.md#gradient-spikes)　·　测量　[训练监测](../diagnostics.md#training) · [加权写入](../diagnostics.md#weighted-values)
+
 <a id="cyclic-fixed-points"></a>
 
 ## Layer-wise Cyclic Fixed Points · 循环块内各层跨轮收敛到各自的状态
@@ -158,7 +180,7 @@
 
 [Blayney 等（NeurIPS 2026）](https://arxiv.org/abs/2604.11791)
 
-相关条目　[轮末状态跨轮绕行](depth-training.md#latent-orbits) · [继续迭代后改错答案](depth-training.md#latent-overthinking)
+相关条目　[轮末状态跨轮绕行](depth-training.md#latent-orbits) · [继续迭代后改错答案](depth-training.md#latent-overthinking)　·　测量　[方向稳定性](../diagnostics.md#directional)
 
 <a id="latent-orbits"></a>
 
@@ -174,7 +196,7 @@
 
 [Geiping 等（NeurIPS 2025）](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html) · [Blayney 等（NeurIPS 2026）](https://arxiv.org/abs/2604.11791)
 
-相关条目　[固定层位的跨轮收敛](depth-training.md#cyclic-fixed-points)
+相关条目　[固定层位的跨轮收敛](depth-training.md#cyclic-fixed-points)　·　测量　[方向稳定性](../diagnostics.md#directional)
 
 <a id="latent-overthinking"></a>
 
@@ -184,10 +206,28 @@
 
 在循环 Transformer 中，后续的隐状态更新可能覆盖已经正确的中间判断，甚至把完整解改错。Li 等在 InfiLoop v2 中称这一现象为 latent overthinking。
 
-**怎么测**　论文图 1(c) 以各模型首次解对该题的轮次为起点，统计再运行 k 次外层更新时棋盘仍然正确的比例。复测时还可以单独统计这 k 轮每一轮都正确的比例，并记录中途改错后又改对的样本。
+**怎么测**　论文图 1(c) 以各模型首次解对该题的轮次为起点，统计再运行 k 次外层更新时棋盘仍然正确的比例。复测时可再统计连续 k 轮都正确的比例。另以相同的两个固定轮次比较全部题，分别记录对变错和错变对的题数。
+
+假设 100 道题在两个轮次各有 40 道正确，其中 5 道改错，另有 5 道改对。准确率不变，原先答对的题中末轮仍对的比例为 35/40 = 87.5%。若没有中间各轮记录，全程保持率仍未知。
 
 **证据范围**　InfiLoop v1（2026-10-08）已报告解会被后续更新改错。v2（2026-10-16）在引言和第 2 节使用完整术语。图 1(a) 中，TRM 在 Sudoku-Extreme 上的整盘准确率从执行 468 层时的 62.2% 降至执行 1,872 层时的 58.1%。图 1(c) 只统计两个模型均在前 36 次外层更新内解出的题。在首次解对后的第 36 次外层更新，TRM 已丢失其中 19.7% 的解。Bansal 等在递推算法任务中使用的术语是 overthinking。
 
 [Li 等（InfiLoop v2，术语出处）](https://arxiv.org/abs/2610.11570v2) · [Bansal 等（NeurIPS 2022，overthinking 的前序工作）](https://papers.neurips.cc/paper_files/paper/2022/hash/7f70331dbe58ad59d83941dfa7d975aa-Abstract-Conference.html)
 
-相关条目　[固定点附近的方向稳定性](../diagnostics.md#directional)
+相关条目　[Layer-wise Cyclic Fixed Points](depth-training.md#cyclic-fixed-points) · [Latent Orbits](depth-training.md#latent-orbits)　·　测量　[答案保持与复用](../diagnostics.md#retain) · [方向稳定性](../diagnostics.md#directional)
+
+<a id="subject-enrichment"></a>
+
+## Subject Enrichment and Attribute Extraction · 主体位置的属性富集与按关系提取
+
+**观察对象**　主体最后一个 token 的残差流、早期 MLP 写入和预测位置读取主体与关系的注意力路径。
+
+“法国的首都是”和“法国的货币是”共享主体。早期 MLP 逐步把多项相关属性写入主体末位。预测位置先接收关系线索，随后从主体表示中提取与问题相符的属性。
+
+**怎么测**　在不同层段分别阻断预测位置对关系词和主体词的注意力，跟踪目标属性首个 token 的概率。再检查主体末位的 MLP 写入。可交叉更换主体、关系和问法，检验干预是否只影响目标属性。
+
+**证据范围**　这个标题概括 Geva 等第 5–7 节的观察。作者分别在 GPT-2 XL 和 GPT-J 上分析了 1,209 和 1,199 个事实查询。干预能定位参与这次提取的路径，仅凭这项结果无法确定知识的唯一存储位置。
+
+[Geva 等（EMNLP 2023）](https://aclanthology.org/2023.emnlp-main.751/)
+
+相关条目　[Retrieval Heads](attention.md#retrieval-heads) · [Function Vector Heads](attention.md#function-vector-heads)　·　测量　[激活替换与消融](../diagnostics.md#patching) · [逐层读出](../diagnostics.md#lens)

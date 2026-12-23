@@ -2,7 +2,7 @@
 
 标量激活、整条 token 向量的范数、固定通道和单个模型权重处在不同层次。每一项都注明了比较的轴。
 
-[全部现象](../README.md) · [论文索引](../papers.md) · [测量附录](../diagnostics.md)
+[全部现象](../README.md) · [论文索引](../papers.md) · [测量附录](../diagnostics.md) · [现象关系](../phenomena-relations.md) · [鉴别方法](../differential-diagnosis.md)
 
 <a id="massive-activations"></a>
 
@@ -18,6 +18,8 @@
 
 [Mingjie Sun 等（COLM 2024）](https://arxiv.org/abs/2402.17762)
 
+相关条目　[Residual-State Peaks](activations.md#residual-peaks)　·　测量　[激活替换与消融](../diagnostics.md#patching)
+
 <a id="value-drains"></a>
 
 ## Value-State Drains · 汇聚位置的 value 向量范数偏小
@@ -31,6 +33,8 @@
 **证据范围**　Guo 等结合玩具模型与预训练模型研究。sink 权重和 value 大小需要在同一个头里对齐。
 
 [Guo 等（arXiv 2024）](https://arxiv.org/abs/2410.13835) · [Kobayashi 等（EMNLP 2020）](https://aclanthology.org/2020.emnlp-main.574/)
+
+相关条目　[Attention Sinks](attention.md#attention-sinks)　·　测量　[加权写入](../diagnostics.md#weighted-values)
 
 <a id="residual-peaks"></a>
 
@@ -46,6 +50,8 @@
 
 [Guo 等（arXiv 2024）](https://arxiv.org/abs/2410.13835) · [Mingjie Sun 等（COLM 2024）](https://arxiv.org/abs/2402.17762)
 
+相关条目　[Residual Sinks / Outlier-Driven Rescaling](activations.md#residual-sinks) · [Attention Sinks](attention.md#attention-sinks)　·　测量　[表示几何](../diagnostics.md#geometry) · [加权写入](../diagnostics.md#weighted-values)
+
 <a id="outlier-channels"></a>
 
 ## Outlier Features / Channels · 反复出现的离群特征维度
@@ -60,6 +66,8 @@
 
 [Dettmers 等（NeurIPS 2022）](https://arxiv.org/abs/2208.07339)
 
+相关条目　[Massive Activations](activations.md#massive-activations) · [Residual Sinks / Outlier-Driven Rescaling](activations.md#residual-sinks)　·　测量　[表示几何](../diagnostics.md#geometry) · [激活替换与消融](../diagnostics.md#patching)
+
 <a id="residual-sinks"></a>
 
 ## Residual Sinks / Outlier-Driven Rescaling · 固定大通道调节归一化尺度
@@ -68,11 +76,13 @@
 
 少数固定维度在多数 token 上持续偏大。它们抬高 RMS，使其余通道归一化后的幅度一起缩小。
 
-**怎么测**　按 token 计算这些通道占平方和的比例，再测裁剪后的 RMS、普通通道幅度和语言建模损失。
+**怎么测**　逐 token 计算异常通道占平方和的比例，并记录普通通道幅度与损失。建议在同一个 RMSNorm 中将分子取原值或裁剪值，分母取原 RMS 或裁剪后 RMS，交叉得到四组输出。保持旁路和缩放参数不变。
 
-**证据范围**　Qiu 等在多种训练设置中发现，保留归一化而直接裁剪异常值会损害表现。大激活可以具有调节功能。
+**证据范围**　Qiu 等在多种训练设置中发现，保留归一化而直接裁剪异常值会损害表现。直接裁剪会同时改变异常通道的内容与归一化尺度。上面的四组对照用于分离两种作用，并检查它们是否相互影响。
 
 [Qiu 等（COLM 2026）](https://proceedings.colm.cc/paper_files/paper/2026/hash/19f10adb6749b0c9f1ff7610bd01d44d-Abstract-Conference.html)
+
+相关条目　[Outlier Features / Channels](activations.md#outlier-channels) · [Residual-State Peaks](activations.md#residual-peaks)　·　测量　[激活替换与消融](../diagnostics.md#patching)
 
 <a id="qk-outliers"></a>
 
@@ -88,6 +98,8 @@
 
 [Jin 等（ICML 2025）](https://proceedings.mlr.press/v267/jin25f.html)
 
+相关条目　[Attention Logit Growth](depth-training.md#logit-growth)　·　测量　[位置与精度对照](../diagnostics.md#position)
+
 <a id="super-weights"></a>
 
 ## Super Weights / Super Activations · 单个权重对模型行为有异常大的影响
@@ -101,6 +113,8 @@
 **证据范围**　Yu 等给出了多种开放模型的坐标。权重的绝对值排名和删除后的因果影响是两个不同统计量。
 
 [Yu 等（arXiv 2024）](https://arxiv.org/abs/2411.07191)
+
+相关条目　[Massive Activations](activations.md#massive-activations)　·　测量　[激活替换与消融](../diagnostics.md#patching)
 
 <a id="swiglu"></a>
 
@@ -116,6 +130,8 @@
 
 [Fishman 等（ICLR 2025）](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f48b5133e89854a9e97cc22a6db83f25-Abstract-Conference.html)
 
+相关条目　[Outlier Features / Channels](activations.md#outlier-channels)　·　测量　[训练监测](../diagnostics.md#training)
+
 <a id="lazy-neurons"></a>
 
 ## Lazy Neuron Phenomenon / Activation Sparsity · 每个输入只激活少数前馈单元
@@ -129,6 +145,8 @@
 **证据范围**　原文示例包括 T5-Base。SwiGLU 的输出通常连续，跨架构比较应另报明确的近零阈值。
 
 [Li 等（ICLR 2023）](https://arxiv.org/abs/2210.06313)
+
+相关条目　[Dead Neurons](activations.md#dead-neurons) · [N-gram-Detecting Neurons](activations.md#ngram-neurons)　·　测量　[单元活性](../diagnostics.md#activity)
 
 <a id="weakening"></a>
 
@@ -144,6 +162,8 @@
 
 [Gerstner 等（EMNLP 2026）](https://aclanthology.org/2026.emnlp-main.455/)
 
+相关条目　[Residual Stream Erasure](depth-training.md#residual-erasure)　·　测量　[激活替换与消融](../diagnostics.md#patching)
+
 <a id="entropy-neurons"></a>
 
 ## Entropy Neurons · 借助残差范数调节预测置信度
@@ -157,6 +177,8 @@
 **证据范围**　Stolfo 等在最高 7B 的模型中观察到这类神经元。这里的熵是词表上的输出熵。
 
 [Stolfo 等（NeurIPS 2024）](https://proceedings.neurips.cc/paper_files/paper/2024/hash/e21955c93dede886af1d0d362c756757-Abstract-Conference.html)
+
+相关条目　[Token Frequency Neurons](activations.md#frequency-neurons)　·　测量　[激活替换与消融](../diagnostics.md#patching) · [正确性探针](../diagnostics.md#truth)
 
 <a id="layernorm-outliers"></a>
 
@@ -172,7 +194,7 @@
 
 [Kovaleva 等（Findings of ACL-IJCNLP 2021）](https://aclanthology.org/2021.findings-acl.300/)
 
-相关条目　[隐藏状态的离群通道](activations.md#outlier-channels)
+相关条目　[隐藏状态的离群通道](activations.md#outlier-channels)　·　测量　[激活替换与消融](../diagnostics.md#patching)
 
 <a id="frequency-neurons"></a>
 
@@ -188,7 +210,7 @@
 
 [Stolfo 等（NeurIPS 2024）](https://proceedings.neurips.cc/paper_files/paper/2024/hash/e21955c93dede886af1d0d362c756757-Abstract-Conference.html)
 
-相关条目　[熵神经元](activations.md#entropy-neurons)
+相关条目　[熵神经元](activations.md#entropy-neurons)　·　测量　[激活替换与消融](../diagnostics.md#patching)
 
 <a id="dead-neurons"></a>
 
@@ -204,7 +226,7 @@
 
 [Voita 等（Findings of ACL 2024）](https://aclanthology.org/2024.findings-acl.75/)
 
-相关条目　[单个 token 的 FFN 激活稀疏性](activations.md#lazy-neurons)
+相关条目　[单个 token 的 FFN 激活稀疏性](activations.md#lazy-neurons) · [N-gram-Detecting Neurons](activations.md#ngram-neurons)　·　测量　[单元活性](../diagnostics.md#activity)
 
 <a id="repetition-neurons"></a>
 
@@ -220,4 +242,36 @@
 
 [Hiraoka 与 Inui（NAACL 2025）](https://aclanthology.org/2025.naacl-short.41/)
 
-相关条目　[对前文候选词的复制抑制](attention.md#copy-suppression)
+相关条目　[对前文候选词的复制抑制](attention.md#copy-suppression)　·　测量　[激活替换与消融](../diagnostics.md#patching)
+
+<a id="ngram-neurons"></a>
+
+## N-gram-Detecting Neurons · 对特定词元片段响应的神经元
+
+**观察对象**　固定 FFN 单元每次激活时，以该位置结尾的连续 n 个 token。
+
+有些单元的绝大多数激活集中在少数词元或短片段上。两个触发次数相同的单元，一个可能总在同一片段上触发，另一个可能响应许多不同片段。
+
+**怎么测**　对每个有激活的单元，按触发次数给片段排序，数出覆盖至少 95% 激活所需的最少片段数。对单个 token、二元组和三元组分别计算。复测时匹配片段频率，在留出文本上检查片段出现时单元也激活的比例。
+
+**证据范围**　Voita 等第 4 节和附录 A 用 OPT 的 ReLU 非零激活研究这种选择性。覆盖率衡量单元触发时遇到哪些片段。一个高频片段覆盖大部分触发，仍可能只有少数出现会触发该单元。
+
+[Voita 等（Findings of ACL 2024）](https://aclanthology.org/2024.findings-acl.75/)
+
+相关条目　[Positional Neurons](activations.md#positional-neurons) · [Dead Neurons](activations.md#dead-neurons) · [Lazy Neuron Phenomenon / Activation Sparsity](activations.md#lazy-neurons)　·　测量　[单元活性](../diagnostics.md#activity)
+
+<a id="positional-neurons"></a>
+
+## Positional Neurons · 激活概率随位置变化的神经元
+
+**观察对象**　固定 FFN 单元的二值激活状态与序列位置。
+
+换一批内容不同的文本，某个单元仍常在相同位置区间激活。有些单元只偏好开头一段，有些单元的触发率随位置反复起伏。
+
+**怎么测**　逐位置计算单元的激活频率，估计“是否激活”和“所在位置”的互信息。用相同位置的不同内容、移到不同位置的相同片段交叉复测，单独检查开头标记、换行和填充。
+
+**证据范围**　Voita 等第 5 节使用长度为 2,048 个 token 的序列，以互信息大于 0.05 筛选 OPT 的位置神经元。图 7 展示了不同的响应形状。复用阈值时要匹配序列长度、取样方式和对数底。其他位置编码架构需要另测。
+
+[Voita 等（Findings of ACL 2024）](https://aclanthology.org/2024.findings-acl.75/)
+
+相关条目　[N-gram-Detecting Neurons](activations.md#ngram-neurons) · [Lazy Neuron Phenomenon / Activation Sparsity](activations.md#lazy-neurons)　·　测量　[单元活性](../diagnostics.md#activity) · [位置与精度对照](../diagnostics.md#position)

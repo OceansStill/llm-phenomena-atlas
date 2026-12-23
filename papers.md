@@ -1,6 +1,6 @@
 # 原始论文索引
 
-共 72 篇。前七篇对应最初的阅读清单，其余按题名字母排序。每篇都链接到原文及本仓库相关条目。标注 arXiv 的条目使用预印本记录及首次发布年份。
+共 79 篇。前七篇对应最初的阅读清单，其余按题名字母排序。每篇都链接到原文及本仓库相关条目。标注 arXiv 的条目使用预印本记录及首次发布年份。
 
 [返回现象目录](README.md) · [测量与干预](diagnostics.md)
 
@@ -50,18 +50,6 @@
 
 ## 其他现象与诊断文献
 
-<a id="paper-cyclic-points"></a>
-
-- **[A Mechanistic Analysis of Looped Reasoning Language Models](https://arxiv.org/abs/2604.11791)**　Blayney 等，NeurIPS 2026。
-
-  对应条目　[Layer-wise Cyclic Fixed Points](phenomena/depth-training.md#cyclic-fixed-points) · [Latent Orbits](phenomena/depth-training.md#latent-orbits)
-
-<a id="paper-resink"></a>
-
-- **[A Unified View of Attention and Residual Sinks: Outlier-Driven Rescaling is Essential for Large Language Model Training](https://proceedings.colm.cc/paper_files/paper/2026/hash/19f10adb6749b0c9f1ff7610bd01d44d-Abstract-Conference.html)**　Qiu 等，COLM 2026。
-
-  对应条目　[Residual Sinks / Outlier-Driven Rescaling](phenomena/activations.md#residual-sinks)
-
 <a id="paper-drain"></a>
 
 - **[Active-Dormant Attention Heads: Mechanistically Demystifying Extreme-Token Phenomena in LLMs](https://arxiv.org/abs/2410.13835)**　Guo 等，arXiv 2024。
@@ -73,6 +61,12 @@
 - **[All Bark and No Bite: Rogue Dimensions in Transformer Language Models Obscure Representational Quality](https://arxiv.org/abs/2109.04404)**　Timkey 与 van Schijndel，EMNLP 2021。
 
   对应条目　[Rogue Dimensions](phenomena/representations.md#rogue-dimensions) · [余弦逐维分解与表示谱](diagnostics.md#geometry)
+
+<a id="paper-cyclic-points"></a>
+
+- **[A Mechanistic Analysis of Looped Reasoning Language Models](https://arxiv.org/abs/2604.11791)**　Blayney 等，NeurIPS 2026。
+
+  对应条目　[Layer-wise Cyclic Fixed Points](phenomena/depth-training.md#cyclic-fixed-points) · [Latent Orbits](phenomena/depth-training.md#latent-orbits)
 
 <a id="paper-erase"></a>
 
@@ -96,13 +90,19 @@
 
 - **[Attention Sinks and Compression Valleys in LLMs are Two Sides of the Same Coin](https://arxiv.org/abs/2510.06477)**　Queipo-de-Llano 等，ICLR 2026。
 
-  对应条目　[Compression Valleys](phenomena/representations.md#compression-valleys)
+  对应条目　[Compression Valleys](phenomena/representations.md#compression-valleys) · [有效秩、谱熵与能量阈值](diagnostics.md#spectrum)
 
 <a id="paper-grad-sink"></a>
 
 - **[Attention Sinks Induce Gradient Sinks: Massive Activations as Gradient Regulators in Transformers](https://arxiv.org/abs/2603.17771)**　Chen 等，arXiv 2026。
 
   对应条目　[Gradient Sinks](phenomena/depth-training.md#gradient-sinks)
+
+<a id="paper-resink"></a>
+
+- **[A Unified View of Attention and Residual Sinks: Outlier-Driven Rescaling is Essential for Large Language Model Training](https://proceedings.colm.cc/paper_files/paper/2026/hash/19f10adb6749b0c9f1ff7610bd01d44d-Abstract-Conference.html)**　Qiu 等，COLM 2026。
+
+  对应条目　[Residual Sinks / Outlier-Driven Rescaling](phenomena/activations.md#residual-sinks) · [激活替换与消融后的补偿](diagnostics.md#patching)
 
 <a id="paper-bert-busters"></a>
 
@@ -114,7 +114,7 @@
 
 - **[Breaking the Softmax Bottleneck: A High-Rank RNN Language Model](https://arxiv.org/abs/1711.03953)**　Yang 等，ICLR 2018。
 
-  对应条目　[Softmax Bottleneck](phenomena/routing-output.md#softmax-bottleneck)
+  对应条目　[Softmax Bottleneck](phenomena/routing-output.md#softmax-bottleneck) · [词表可达性、分词与输出秩](diagnostics.md#output)
 
 <a id="paper-entropyneur"></a>
 
@@ -138,7 +138,13 @@
 
 - **[Dimensional Collapse in Transformer Attention Outputs: A Challenge for Sparse Dictionary Learning](https://proceedings.mlr.press/v306/wang26bh.html)**　Wang 等，ICML 2026。
 
-  对应条目　[Dimensional Collapse in Attention Outputs](phenomena/representations.md#attention-output-collapse)
+  对应条目　[Dimensional Collapse in Attention Outputs](phenomena/representations.md#attention-output-collapse) · [有效秩、谱熵与能量阈值](diagnostics.md#spectrum)
+
+<a id="paper-geva-recall"></a>
+
+- **[Dissecting Recall of Factual Associations in Auto-Regressive Language Models](https://aclanthology.org/2023.emnlp-main.751/)**　Geva 等，EMNLP 2023。
+
+  对应条目　[Subject Enrichment and Attribute Extraction](phenomena/depth-training.md#subject-enrichment)
 
 <a id="paper-duoattention"></a>
 
@@ -182,13 +188,19 @@
 
 - **[Fishing for Magikarp: Automatically Detecting Under-trained Tokens in Large Language Models](https://aclanthology.org/2024.emnlp-main.649/)**　Land 与 Bartolo，EMNLP 2024。
 
-  对应条目　[Under-trained Tokens / Glitch Tokens](phenomena/routing-output.md#undertrained-tokens)
+  对应条目　[Under-trained Tokens / Glitch Tokens](phenomena/routing-output.md#undertrained-tokens) · [词表可达性、分词与输出秩](diagnostics.md#output)
 
 <a id="paper-found-middle"></a>
 
 - **[Found in the middle: Calibrating Positional Attention Bias Improves Long Context Utilization](https://aclanthology.org/2024.findings-acl.890/)**　Hsieh 等，Findings of ACL 2024。
 
-  对应条目　[U-Shaped Positional Attention Bias / Lost in the Middle](phenomena/attention.md#lost-in-the-middle)
+  对应条目　[U-Shaped Positional Attention Bias / Lost in the Middle](phenomena/attention.md#lost-in-the-middle) · [分离位置、距离和数值精度](diagnostics.md#position)
+
+<a id="paper-function-vectors"></a>
+
+- **[Function Vectors in Large Language Models](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ae163cb8788970e53b4fd9578141139-Abstract-Conference.html)**　Todd 等，ICLR 2024。
+
+  对应条目　[Function Vector Heads](phenomena/attention.md#function-vector-heads) · [激活替换与消融后的补偿](diagnostics.md#patching)
 
 <a id="paper-anis"></a>
 
@@ -202,11 +214,23 @@
 
   对应条目　[Subspace Collapse in Next-Token Prediction](phenomena/representations.md#subspace-collapse)
 
+<a id="paper-induction"></a>
+
+- **[In-context Learning and Induction Heads](https://arxiv.org/abs/2209.11895)**　Olsson 等，arXiv 2022。
+
+  对应条目　[Induction Heads](phenomena/attention.md#induction-heads)
+
 <a id="paper-value-nonmix"></a>
 
 - **[It’s Not RoPE that Creates Sinks: The Role of Self-Concentration and Value-Non-Mixing in Attention](https://aclanthology.org/2026.emnlp-main.1366/)**　Kiya 等，EMNLP 2026。
 
   对应条目　[Value-Non-Mixing](phenomena/attention.md#value-non-mixing)
+
+<a id="paper-shortcut"></a>
+
+- **[Jump to Conclusions: Short-Cutting Transformers with Linear Transformations](https://aclanthology.org/2024.lrec-main.840/)**　Yom Din 等，LREC-COLING 2024。
+
+  对应条目　[逐层预测轨迹与答案翻转](diagnostics.md#lens)
 
 <a id="paper-premature"></a>
 
@@ -224,7 +248,7 @@
 
 - **[Linear Predictability of Attention Heads in Large Language Models](https://arxiv.org/abs/2603.13314)**　Shaikh 等，arXiv 2026。
 
-  对应条目　[Inter-head Linear Predictability](phenomena/attention.md#inter-head-predictability)
+  对应条目　[Inter-head Linear Predictability](phenomena/attention.md#inter-head-predictability) · [注意力头的定位、写入与替换](diagnostics.md#heads)
 
 <a id="paper-outliers"></a>
 
@@ -238,17 +262,23 @@
 
   对应条目　[正确性探针与外部行为](diagnostics.md#truth)
 
+<a id="paper-saturation"></a>
+
+- **[Looking Beyond the Top-1: Transformers Determine Top Tokens in Order](https://proceedings.mlr.press/v267/lioubashevski25a.html)**　Lioubashevski 等，ICML 2025。
+
+  对应条目　[Token Rank Saturation](phenomena/routing-output.md#token-rank-saturation) · [逐层预测轨迹与答案翻转](diagnostics.md#lens)
+
 <a id="paper-lost-middle"></a>
 
 - **[Lost in the Middle: How Language Models Use Long Contexts](https://aclanthology.org/2024.tacl-1.9/)**　Liu 等，TACL 2024。
 
-  对应条目　[U-Shaped Positional Attention Bias / Lost in the Middle](phenomena/attention.md#lost-in-the-middle)
+  对应条目　[U-Shaped Positional Attention Bias / Lost in the Middle](phenomena/attention.md#lost-in-the-middle) · [分离位置、距离和数值精度](diagnostics.md#position)
 
 <a id="paper-unarg"></a>
 
 - **[Low-Rank Softmax Can Have Unargmaxable Classes in Theory but Rarely in Practice](https://aclanthology.org/2022.acl-long.465/)**　Grivas 等，ACL 2022。
 
-  对应条目　[Unargmaxable Tokens](phenomena/routing-output.md#unargmaxable)
+  对应条目　[Unargmaxable Tokens](phenomena/routing-output.md#unargmaxable) · [词表可达性、分词与输出秩](diagnostics.md#output)
 
 <a id="paper-qk"></a>
 
@@ -266,7 +296,7 @@
 
 - **[Neurons in Large Language Models: Dead, N-gram, Positional](https://aclanthology.org/2024.findings-acl.75/)**　Voita 等，Findings of ACL 2024。
 
-  对应条目　[Dead Neurons](phenomena/activations.md#dead-neurons)
+  对应条目　[Dead Neurons](phenomena/activations.md#dead-neurons) · [N-gram-Detecting Neurons](phenomena/activations.md#ngram-neurons) · [Positional Neurons](phenomena/activations.md#positional-neurons) · [前馈单元活性分布](diagnostics.md#activity)
 
 <a id="paper-normformer"></a>
 
@@ -290,7 +320,7 @@
 
 - **[OpenMoE: An Early Effort on Open Mixture-of-Experts Language Models](https://proceedings.mlr.press/v235/xue24c.html)**　Xue 等，ICML 2024。
 
-  对应条目　[Drop-towards-the-End](phenomena/routing-output.md#drop-towards-end) · [Context-Independent Expert Specialization](phenomena/routing-output.md#context-independent-experts)
+  对应条目　[Drop-towards-the-End](phenomena/routing-output.md#drop-towards-end) · [Context-Independent Expert Specialization](phenomena/routing-output.md#context-independent-experts) · [专家分配、容量与备选路由](diagnostics.md#routing)
 
 <a id="paper-halawi"></a>
 
@@ -316,11 +346,17 @@
 
   对应条目　[Retrieval Heads](phenomena/attention.md#retrieval-heads)
 
+<a id="paper-dynamic-heads"></a>
+
+- **[Retrieval Heads are Dynamic](https://aclanthology.org/2026.acl-long.715/)**　Lin 等，ACL 2026。
+
+  对应条目　[Retrieval Heads](phenomena/attention.md#retrieval-heads) · [注意力头的定位、写入与替换](diagnostics.md#heads)
+
 <a id="paper-ropedist"></a>
 
 - **[RoPE Distinguishes Neither Positions Nor Tokens in Long Contexts, Provably](https://arxiv.org/html/2605.15514v1)**　Du 等，arXiv 2026，v1。
 
-  对应条目　[RoPE Score Inversion and Aliasing](phenomena/attention.md#rope-inversion-aliasing)
+  对应条目　[RoPE Score Inversion and Aliasing](phenomena/attention.md#rope-inversion-aliasing) · [分离位置、距离和数值精度](diagnostics.md#position)
 
 <a id="paper-expert-context"></a>
 
@@ -346,7 +382,7 @@
 
 - **[Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html)**　Geiping 等，NeurIPS 2025。
 
-  对应条目　[Latent Orbits](phenomena/depth-training.md#latent-orbits)
+  对应条目　[Latent Orbits](phenomena/depth-training.md#latent-orbits) · [固定点附近的方向稳定性与潜在推理监测](diagnostics.md#directional)
 
 <a id="paper-spread"></a>
 
@@ -370,13 +406,13 @@
 
 - **[StableMoE: Stable Routing Strategy for Mixture of Experts](https://aclanthology.org/2022.acl-long.489/)**　Dai 等，ACL 2022。
 
-  对应条目　[Routing Fluctuation](phenomena/routing-output.md#routing-fluctuation)
+  对应条目　[Routing Fluctuation](phenomena/routing-output.md#routing-fluctuation) · [专家分配、容量与备选路由](diagnostics.md#routing)
 
 <a id="paper-switch"></a>
 
 - **[Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://jmlr.org/papers/v23/21-0998.html)**　Fedus 等，JMLR 2022。
 
-  对应条目　[Expert Load Imbalance](phenomena/routing-output.md#expert-load-imbalance)
+  对应条目　[Expert Load Imbalance](phenomena/routing-output.md#expert-load-imbalance) · [专家分配、容量与备选路由](diagnostics.md#routing)
 
 <a id="paper-hydra"></a>
 
@@ -418,13 +454,13 @@
 
 - **[When Are Experts Misrouted? Counterfactual Routing Analysis in Mixture-of-Experts Language Models](https://arxiv.org/abs/2605.07260)**　Yoon 等，arXiv 2026。
 
-  对应条目　[Expert Misrouting on Fragile Tokens](phenomena/routing-output.md#fragile-token-misrouting)
+  对应条目　[Expert Misrouting on Fragile Tokens](phenomena/routing-output.md#fragile-token-misrouting) · [专家分配、容量与备选路由](diagnostics.md#routing)
 
 <a id="paper-attentioncollapse"></a>
 
 - **[When Attention Collapses: How Degenerate Layers in LLMs Enable Smaller, Stronger Models](https://openreview.net/pdf?id=2zQn0bUoPf)**　Sanyal 等，TMLR 2026。
 
-  对应条目　[Attention Collapse / Lazy Layers](phenomena/attention.md#attention-collapse)
+  对应条目　[Attention Collapse / Lazy Layers](phenomena/attention.md#attention-collapse) · [有效秩、谱熵与能量阈值](diagnostics.md#spectrum)
 
 <a id="paper-emerge"></a>
 
@@ -436,10 +472,16 @@
 
 - **[When Precision Meets Position: BFloat16 Breaks Down RoPE in Long-Context Training](https://arxiv.org/abs/2411.13476)**　Wang 等，TMLR 2025。
 
-  对应条目　[RoPE Relative-Position Breakdown in BF16](phenomena/attention.md#bf16-rope)
+  对应条目　[RoPE Relative-Position Breakdown in BF16](phenomena/attention.md#bf16-rope) · [分离位置、距离和数值精度](diagnostics.md#position)
 
 <a id="paper-fixed"></a>
 
 - **[When Recursive Models Finish Computing](https://arxiv.org/abs/2609.26487)**　Krishna 等，arXiv 2026。
 
   对应条目　[固定点附近的方向稳定性与潜在推理监测](diagnostics.md#directional)
+
+<a id="paper-icl-heads"></a>
+
+- **[Which Attention Heads Matter for In-Context Learning?](https://proceedings.mlr.press/v267/yin25e.html)**　Yin 与 Steinhardt，ICML 2025。
+
+  对应条目　[Induction Heads](phenomena/attention.md#induction-heads) · [Function Vector Heads](phenomena/attention.md#function-vector-heads) · [注意力头的定位、写入与替换](diagnostics.md#heads)
